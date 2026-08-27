@@ -1,0 +1,268 @@
+%-------------------------------------------------------------------------------
+%  ATS-FRIENDLY CV — Matteo Barbetti
+%  Single-column, plain-text-extractable, no graphical elements.
+%  Compile with pdflatex.
+%-------------------------------------------------------------------------------
+
+\documentclass[a4paper, 10pt]{article}
+
+%--- Encoding & fonts ----------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+%--- Page geometry -------------------------------------------------------------
+\usepackage[
+  a4paper,
+  left=1.8cm, right=1.8cm,
+  top=1.4cm,  bottom=1.4cm
+]{geometry}
+
+%--- Layout helpers ------------------------------------------------------------
+\usepackage{parskip}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+
+%--- Section headings ----------------------------------------------------------
+\usepackage{titlesec}
+\definecolor{accent}{RGB}{0, 55, 110}
+\titleformat{\section}
+  {\normalsize\bfseries\color{accent}\MakeUppercase}
+  {}{0em}{}
+  [\vspace{-4pt}{\color{accent}\rule{\linewidth}{0.6pt}}\vspace{2pt}]
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+
+%--- Hyperlinks ----------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks = true,
+  urlcolor   = accent,
+  linkcolor  = black,
+  pdftitle   = {CV - Matteo Barbetti},
+  pdfauthor  = {Matteo Barbetti}
+}
+
+%--- Misc ----------------------------------------------------------------------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\setlist[itemize]{
+  leftmargin = 1.3em,
+  topsep     = 2pt,
+  itemsep    = 1.5pt,
+  parsep     = 0pt,
+  label      = \textbullet
+}
+
+%===============================================================================
+\begin{document}
+%===============================================================================
+
+%-------------------------------------------------------------------------------
+%  HEADER
+%-------------------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries MATTEO BARBETTI}\\[5pt]
+  {\large Data Scientist \textbar{} Machine Learning \textbar{}
+         Generative AI \textbar{} Optimization}\\[6pt]
+  Modena, Italy
+  \,\textbar\, +39\,3478595002
+  \,\textbar\, \href{mailto:matteo.barbetti.94@gmail.com}{matteo.barbetti.94@gmail.com}\\[2pt]
+  LinkedIn: \href{https://linkedin.com/in/matteo-barbetti}{matteo-barbetti}
+  \,\textbar\,
+  GitHub: \href{https://github.com/mbarbetti}{mbarbetti}
+\end{center}
+
+\vspace{4pt}
+
+%-------------------------------------------------------------------------------
+%  PROFESSIONAL SUMMARY
+%-------------------------------------------------------------------------------
+\section{Professional Summary}
+
+Data Scientist with 9+ years of Python development and 6+ years of hands-on
+machine learning experience across industrial AI and scientific computing.
+Experienced in developing and deploying data-driven optimization, machine
+learning and GenAI solutions, including AI surrogate models, deep generative
+models and scalable computing workflows.
+Currently working in AI consulting for industrial clients, with previous
+research experience in large-scale scientific computing, HPC and cloud
+infrastructures.
+PhD in Smart Computing focused on AI-based fast simulation for the LHCb
+experiment at CERN.
+
+%-------------------------------------------------------------------------------
+%  TECHNICAL SKILLS
+%-------------------------------------------------------------------------------
+\section{Technical Skills}
+
+\begin{itemize}
+  \item \textbf{Programming:}
+        Python
+  \item \textbf{Machine Learning \& AI:}
+        Machine Learning, Deep Learning, Generative AI, GANs,
+        AI surrogate models, Anomaly Detection,
+        scikit-learn, XGBoost, PyTorch, TensorFlow, Keras
+  \item \textbf{Data Science:}
+        NumPy, pandas, GeoPandas, Matplotlib, seaborn
+  \item \textbf{Optimization:}
+        Data-driven optimization, Surrogate-based optimization,
+        Optuna, Pyomo, GurobiPy
+  \item \textbf{Cloud / HPC / Accelerated Computing:}
+        AWS, Azure, High-Performance Computing (HPC),
+        SLURM, CUDA, heterogeneous computing
+  \item \textbf{MLOps \& Deployment:}
+        Docker, Singularity/Apptainer, Kubernetes,
+        GitHub Actions, GitLab CI/CD
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+%  PROFESSIONAL EXPERIENCE
+%-------------------------------------------------------------------------------
+\section{Professional Experience}
+
+\textbf{Data Scientist} \hfill 2024 -- Present\\
+Accenture \hfill Modena, Italy
+
+\begin{itemize}
+  \item Lead the design and industrialization of data-driven optimization
+        solutions for oil and gas applications, using AI surrogate models and
+        field data to calibrate and optimize production systems.
+  \item Lead multidisciplinary teams of Data Scientists and Software Engineers
+        in developing and deploying AI solutions within custom web applications
+        for industrial clients.
+  \item Investigate the scalability of industrial optimization problems on
+        High-Performance Computing (HPC) infrastructures and emerging Quantum
+        Computing paradigms.
+  \item Deliver technical training on Anomaly Detection to client Data Science
+        teams in the materials industry.
+  \item Contribute to AI and Generative AI solution proposals for client
+        tenders.
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Technological Researcher} \hfill 2023 -- 2024\\
+INFN-CNAF \hfill Bologna, Italy
+
+\begin{itemize}
+  \item Extended the LHCb fast simulation framework to run across federated
+        and heterogeneous computing infrastructures.
+  \item Served as technical contact for LHCb data-center operations,
+        monitoring large-scale storage and computing resources supporting
+        simulation workflows.
+  \item Designed and implemented a Generative AI-powered chatbot to improve
+        data-center user support services.
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Doctoral Student / PhD Researcher} \hfill 2020 -- 2024\\
+University of Firenze \hfill Firenze, Italy
+
+\begin{itemize}
+  \item Designed a cloud-based microservice for orchestrating large-scale
+        optimization workflows across on-premise, cloud and HPC resources.
+  \item Developed and optimized GAN-based deep generative models for fast
+        simulation of the LHCb detector response on heterogeneous computing
+        infrastructures.
+  \item Integrated optimized models into a pure-Python simulation framework,
+        achieving \textbf{up to 1000$\times$ speed-up} and accelerating
+        Physics analyses.
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Research Intern} \hfill 2019\\
+CERN \hfill Geneva, Switzerland
+
+\begin{itemize}
+  \item Developed and investigated Deep Generative Models, including GANs,
+        for fast detector simulation within the LHCb experiment.
+  \item Applied AI-based approaches to large-scale scientific computing
+        workflows.
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+%  EDUCATION
+%-------------------------------------------------------------------------------
+\section{Education}
+
+\textbf{Ph.D.\ in Smart Computing} \hfill 2020 -- 2024\\
+University of Firenze \hfill Firenze, Italy\\
+Awarded \textit{cum laude}\\
+\textit{Thesis:} Development of a scalable fast simulation framework for the
+LHCb experiment at CERN, based on Deep Generative Models and large-scale
+training on HPC and Cloud systems
+
+\vspace{5pt}
+
+\textbf{M.Sc.\ in Particle Physics} \hfill 2017 -- 2020\\
+University of Firenze \hfill Firenze, Italy\\
+Grade: 110/110 \textit{cum laude}\\
+\textit{Thesis:} Design of a Python-based simulation framework using AI
+surrogate models for fast detector simulation in the LHCb experiment at CERN
+
+\vspace{5pt}
+
+\textbf{B.Sc.\ in Physics and Astrophysics} \hfill 2013 -- 2017\\
+University of Firenze \hfill Firenze, Italy\\
+Grade: 110/110\\
+\textit{Thesis:} Data analysis and validation of simulated Particle Physics
+datasets from the LHCb experiment at CERN
+
+%-------------------------------------------------------------------------------
+%  CERTIFICATIONS
+%-------------------------------------------------------------------------------
+\section{Certifications}
+
+\begin{itemize}
+  \item Reinvention with Agentic AI --- Accenture (2026)
+  \item Integrating Quantum and High-Performance Computing --- IBM (2026)
+  \item Quantum Machine Learning --- IBM (2026)
+  \item AWS Knowledge: Amazon Braket -- Training Badge ---
+        Amazon Web Services (2026)
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+%  LANGUAGES
+%-------------------------------------------------------------------------------
+\section{Languages}
+
+\begin{itemize}
+  \item Italian --- Native
+  % English shown as 3/5 in visual CV; verify and insert CEFR level (e.g. B2 or C1)
+  \item English
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+%  SELECTED OUTREACH & DISSEMINATION
+%-------------------------------------------------------------------------------
+\section{Selected Outreach \& Dissemination}
+
+\begin{itemize}
+  \item \textbf{Plenary Speaker}, Fondazione Uniser Pistoia ---
+        Artificial Intelligence applications in Physics, 2024
+  \item \textbf{Plenary Speaker}, Festival della Scienza Alto Vicentino ---
+        Artificial Intelligence, 2023
+  \item \textbf{Book Contributor}, Sassi Junior / INFN ---
+        Artificial Intelligence section, 2021
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+%  SELECTED RESEARCH MEMBERSHIPS
+%-------------------------------------------------------------------------------
+\section{Selected Research Memberships}
+
+\begin{itemize}
+  \item Italian National Research Center for HPC, Big Data and Quantum
+        Computing (ICSC), 2023--2024
+  \item LHCb Collaboration at CERN, 2017--2024
+  \item Italian National Institute for Nuclear Physics (INFN), 2017--2024
+\end{itemize}
+
+%===============================================================================
+\end{document}
+%===============================================================================
