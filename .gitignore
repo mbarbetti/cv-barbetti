@@ -6,3 +6,5 @@
 *.log
 *.out
 *.gz
+.claude/local.md
+.Codex/local.md

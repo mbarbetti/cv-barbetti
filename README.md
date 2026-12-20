@@ -2,9 +2,11 @@
 [![made-with-latex](https://img.shields.io/badge/Developed%20in-Overleaf-47a141?style=for-the-badge&logo=overleaf&logoColor=white)](https://it.overleaf.com/)
 
 # Curriculum Vitae
-👓 Matteo Barbetti | Data Scientist @ Accenture | Ph.D. in Smart Computing
+👓 Matteo Barbetti | AI Consultant @ Accenture | Ph.D. in Smart Computing
 
 This repository collects every version of my CV. The **professional CV** is the one I actively maintain; the **academic CVs** are legacy versions kept for historical reference.
+
+**Focus:** industrial AI for simulation-driven optimization: cloud applications that make engineering simulation software accessible, data-driven optimizers for calibration and production, and AI surrogate models that make them fast. Background in Particle Physics (LHCb at CERN), with R&D interests in HPC, Quantum Computing and Generative/Agentic AI.
 
 ### Professional CV
 * Visual version — designed for human readers [[PDF](https://github.com/mbarbetti/cv-barbetti/blob/main/professional-cv/main/cv-barbetti.pdf)] [[src](https://github.com/mbarbetti/cv-barbetti/blob/main/professional-cv/main/src)]
