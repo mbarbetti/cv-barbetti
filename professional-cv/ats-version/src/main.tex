@@ -1,293 +1,419 @@
 %-------------------------------------------------------------------------------
 %  ATS-FRIENDLY CV — Matteo Barbetti
-%  Single-column, plain-text-extractable, minimal decorative icons.
-%  Styling inspired by academic-cv/main; blue accent color.
-%  Compile with pdflatex.
+%  Single-column, plain-text-extractable, no tables or graphics for content.
+%  Style mirrors academic-cv/main (same palette, headings, entry macros,
+%  running header and footer); content is professional.
+%  Compile with pdflatex (two passes, for the "page x of y" footer).
 %-------------------------------------------------------------------------------
 
 \documentclass[a4paper, 10pt]{article}
 
 %% ID information
 %% --------------
+\newcommand{\Title}{Curriculum Vitae}
 \newcommand{\MyName}{Matteo Barbetti}
-\newcommand{\MyRole}{Data Scientist \textbar{} Machine Learning \textbar{}
-                     Generative AI \textbar{} Optimization}
+\newcommand{\MyRole}{AI Consultant \textbar{} Data Scientist \textbar{}
+                     Optimization \& Surrogate Modeling \textbar{}
+                     Generative AI}
 \newcommand{\Email}{matteo.barbetti.94@gmail.com}
 \newcommand{\Phone}{+39\,347\,8595002}
 \newcommand{\Location}{Modena, Italy}
 \newcommand{\LinkedIn}{matteo-barbetti}
-\newcommand{\GitHub}{mbarbetti}
+\newcommand{\GitHubAccount}{mbarbetti}
 
-%% Encoding & font typeface
-%% ------------------------
+%% Define font typeface
+%% --------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
+\usepackage{helvet}
+% Font expansion off: it rescales glyph widths on tight lines and can make
+% ATS parsers merge words; margin protrusion is kept.
+\usepackage[expansion=false]{microtype}
+% Map glyphs to Unicode so that ligatures (fi, fl) and accents are extracted
+% as plain text by ATS parsers.
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+%% Control the font size
+%% ---------------------
 \usepackage{anyfontsize}
 
-%% Page margins
-%% ------------
-\usepackage[left=1.8cm, right=1.8cm, top=1.4cm, bottom=1.4cm]{geometry}
+%% Define new date format
+%% ----------------------
+\usepackage{datetime}
+\newdateformat{monthyear}{\monthname[\THEMONTH], \THEYEAR}
 
-%% Lists
-%% -----
-\usepackage[shortlabels]{enumitem}
-\usepackage{parskip}
+%% Set the page margins
+%% --------------------
+\usepackage[left=1.5cm,right=2cm,top=2cm,bottom=2cm]{geometry}
 
-%% Colors
-%% ------
-\usepackage[usenames,dvipsnames]{xcolor}
-\definecolor{maincolor}{HTML}{000000}    % body text
-\definecolor{titlecolor}{HTML}{00376E}   % name
-\definecolor{sectioncolor}{HTML}{00376E} % section headings
-\definecolor{iconcolor}{HTML}{00376E}    % icons
-\definecolor{urlcolor}{HTML}{00376E}     % links
-\definecolor{hlcolor-0}{HTML}{000000}    % institution
-\definecolor{hlcolor-1}{HTML}{555555}    % role / dates
-\definecolor{hlcolor-2}{HTML}{00376E}    % location
-
-%% Icons & underlining
-%% -------------------
-\usepackage{fontawesome5}
-\usepackage{textcomp}
-\usepackage{soul}
-
-%% Section customization (small-caps heading + rule, academic style)
-%% -----------------------------------------------------------------
-\usepackage{titlesec}
-\titleformat{\section}
-  {\sc\bfseries\large\color{sectioncolor}}
-  {}{0em}{}
-  [\vspace{-1mm}{\color{sectioncolor}\rule{\linewidth}{0.4pt}}\vspace{0.5mm}]
-\titlespacing{\section}{0pt}{3.5mm}{1mm}
-
-%% Metadata & links
-%% ----------------
-\usepackage[colorlinks=true]{hyperref}
-\hypersetup{
-  pdftitle  = {\MyName\ - Curriculum Vitae},
-  pdfauthor = {\MyName},
-  linkcolor = black,
-  urlcolor  = urlcolor,
-}
-
-%% Useful macros
-%% -------------
-\newcommand{\makefield}[2]{\makebox[1.3em]{\color{iconcolor}#1}#2}
-\newcommand{\mail}[1]{\href{mailto:#1}{#1}}
-
-% Entry header: institution/employer + location, then icon + role + dates
-\newcommand{\cvinst}[2]
-  {{\large\textbf{\color{hlcolor-0}#1}}\hfill{\color{hlcolor-2}#2}}
-\newcommand{\cvrole}[3]
-  {{\small\color{hlcolor-1}{\color{iconcolor}#1}\,\textsc{#2}}%
-   \hfill{\small\color{hlcolor-1}#3}}
-
-%% List defaults
-%% -------------
+%% Remove space between items
+%% --------------------------
+\usepackage[inline]{enumitem}
+% Lists ignore \leftskip, so indent them explicitly by the same 0.5cm as
+% cvcontent: bullets start where the institution lines start.
 \setlist[itemize]{
-  leftmargin = 1.4em,
+  labelindent = 0.5cm,
+  leftmargin  = *,
+  labelsep    = 0.6em,
   topsep     = 1mm,
   itemsep    = 0.6mm,
   parsep     = 0pt,
   label      = \textcolor{iconcolor}{\textbullet}
 }
-
 \setlength{\parindent}{0pt}
-\pagestyle{empty}
+
+%% Keep each entry header together with its first bullets
+%% -----------------------------------------------------
+\usepackage{needspace}
+
+%% Use custom colors
+%% -----------------
+\usepackage[usenames,dvipsnames]{xcolor}
+\definecolor{maincolor}{HTML}{000000}
+\definecolor{titlecolor}{HTML}{000000}
+% Accent: navy blue (#024374), the same as the visual CV (fortysecondscv navy-blue)
+\definecolor{sectioncolor}{HTML}{024374}
+\definecolor{iconcolor}{HTML}{024374}
+\definecolor{urlcolor}{HTML}{024374}
+\definecolor{hlcolor-0}{HTML}{000000}
+\definecolor{hlcolor-1}{HTML}{666666}
+\definecolor{hlcolor-2}{HTML}{024374}
+
+%% Enable using special symbols
+%% ------------------------------
+\usepackage{fontawesome5}
+\usepackage{textcomp}
+
+% Enable alternative underlining
+% ------------------------------
+\usepackage{soul}
+
+%% Set fancy headers
+%% -----------------
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\chead{
+  \fontsize{10pt}{12pt}\selectfont
+  \MyName
+  \hfill
+  \href{https://linkedin.com/in/\LinkedIn}{linkedin.com/in/\LinkedIn}
+  \hfill
+  Last updated: \monthyear\today
+}
+\rhead{}
+\cfoot{\fontsize{10pt}{0}\selectfont \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+
+%% Define first page header
+%% ------------------------
+\fancypagestyle{firstpage}
+{
+  \fancyhf{}
+  \cfoot{\fontsize{10pt}{0}\selectfont \thepage\ of \pageref{LastPage}}
+}
+
+%% Sections customization
+%% ----------------------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\sc\bfseries\Large\color{sectioncolor}}  % format
+  {\thesection}  % label
+  {2.5mm}  % sep
+  {}  % before-code
+  [
+    \vspace{-5mm}%
+    {\color{maincolor}\rule{\linewidth}{0.3pt}}
+  ] % after-code
+\titlespacing{\section}{0mm}{4mm}{0.5mm}
+
+%% Define section indentation
+%% --------------------------
+\newenvironment{cvcontent}{
+  \leftskip=0.5cm\rightskip=0cm
+  \noindent\ignorespaces}{\par}
+
+%% Metadata for the PDF output
+%% ---------------------------
+\usepackage[colorlinks=true]{hyperref}
+\hypersetup{ % document metadata
+  pdftitle  = {\MyName\ - \Title},
+  pdfauthor = {\MyName},
+  linkcolor = black,
+  citecolor = black,
+  filecolor = black,
+  urlcolor  = urlcolor,
+}
+
+%% Useful macros
+%% -------------
+\newcommand{\makefield}[2]{\makebox[1.5em]{\color{iconcolor}#1} #2}
+\newcommand{\mail}[1]{\href{mailto:#1}{\texttt{#1}}}
+
+% Entry header: institution + location, then role + dates
+\newcommand{\institution}[2]
+  {\large \textbf{\color{hlcolor-0} #1} \hfill {\color{hlcolor-2} #2}}
+\newcommand{\role}[3][]
+  {\small \color{hlcolor-1} \textsc{#2} {#1} \hfill {#3}}
+% Education entry header: degree line carries a graduation-cap icon
+\newcommand{\degree}[2]
+  {\small \color{hlcolor-1}
+  {\color{iconcolor} \faGraduationCap}
+  \textsc{#1} \hfill {#2}}
+
 
 %%% ==================
 %%%   DOCUMENT START
 %%% ==================
 \begin{document}
 
+%% First page: footer only
+%% -----------------------
+\thispagestyle{firstpage}
+
 %%%  HEADER
 %%% ========
 \begin{center}
-  {\fontsize{22pt}{0}\selectfont
-    \textbf{\textsc{\color{titlecolor}\MyName}}}
-  \\[3mm]
-  {\fontsize{12pt}{0}\selectfont {\color{maincolor}\MyRole}}
-  \\[3mm]
-  {\fontsize{9.5pt}{0}\selectfont {\color{maincolor}
-    \makefield{\faMapMarker}{\Location}
-    \, \textbar \,
-    \makefield{\faPhone}{\Phone}
-    \, \textbar \,
-    \makefield{\faEnvelope}{\mail{\Email}}
-    \\[1.5mm]
-    \makefield{\faLinkedin}{\href{https://linkedin.com/in/\LinkedIn}{\LinkedIn}}
-    \, \textbar \,
-    \makefield{\faGithub}{\href{https://github.com/\GitHub}{\GitHub}}
-  }}
+  {\fontsize{20pt}{0}\selectfont
+    \textbf{\textsc{\color{titlecolor} \MyName}}
+  }
+  \\[0.4cm]
+  {\fontsize{12pt}{0}\selectfont
+    {\color{maincolor} \MyRole}
+  }
+  \\[0.3cm]
+  {\fontsize{10pt}{0}\selectfont
+    {\color{maincolor}
+      \makefield{\faMapMarker}{\Location}
+      \, | \,
+      \makefield{\faPhone}{\Phone}
+      \, | \,
+      \makefield{\faEnvelope}{\mail{\Email}}
+      \\[0.2cm]
+      \makefield{\faLinkedin}{\href{https://linkedin.com/in/\LinkedIn}{\LinkedIn}}
+      \, | \,
+      \makefield{\faGithub}{\href{https://github.com/\GitHubAccount}{\GitHubAccount}}
+    }
+  }
 \end{center}
-
-\vspace{1mm}
 
 %%%  PROFESSIONAL SUMMARY
 %%% ======================
-\section{\faUserTie\ \ Professional Summary}
-
-Data Scientist with 9+ years of Python development and 6+ years of hands-on
-machine learning experience across industrial AI and scientific computing.
-Experienced in developing and deploying data-driven optimization, machine
-learning and GenAI solutions, including AI surrogate models, deep generative
-models and scalable computing workflows. Currently working in AI consulting for
-industrial clients, with previous research experience in large-scale scientific
-computing, HPC and cloud infrastructures. PhD in Smart Computing focused on
-AI-based fast simulation for the LHCb experiment at CERN.
+\section*{Professional Summary}
+\begin{cvcontent}
+  AI Consultant and Data Scientist specialized in simulation-driven industrial
+  optimization, with 9+ years of Python development and 6+ years of hands-on
+  machine learning experience. At Accenture, I lead the delivery of cloud-based
+  applications that make licensed engineering simulation software available to
+  oil \& gas clients, together with the data-driven optimizers and AI surrogate
+  models that calibrate those simulators on field data and optimize production.
+  I coordinate multidisciplinary teams of Data Scientists and Software
+  Engineers from client requirements to deployment, design and defend project
+  offers with clients, communicate project narratives
+  to non-technical audiences, and run R\&D on HPC, Quantum Computing and
+  Generative AI for industrial and public-utility use cases. PhD
+  \emph{cum laude} in Smart
+  Computing: deep generative surrogate models for fast detector simulation in
+  the LHCb experiment at CERN, with up to 1000$\times$ speed-up.
+\end{cvcontent}
 
 %%%  TECHNICAL SKILLS
 %%% ==================
-\section{\faLaptopCode\ \ Technical Skills}
-
-\begin{itemize}
-  \item \textbf{Programming:}
-        Python
-  \item \textbf{Machine Learning \& AI:}
-        Machine Learning, Deep Learning, Generative AI, GANs,
-        AI surrogate models, Anomaly Detection,
-        scikit-learn, XGBoost, PyTorch, TensorFlow, Keras
-  \item \textbf{Data Science:}
-        NumPy, pandas, GeoPandas, Matplotlib, seaborn
-  \item \textbf{Optimization:}
-        Data-driven optimization, Surrogate-based optimization,
-        Optuna, Pyomo, GurobiPy
-  \item \textbf{Cloud / HPC / Accelerated Computing:}
-        AWS, Azure, High-Performance Computing (HPC),
-        SLURM, CUDA, heterogeneous computing
-  \item \textbf{MLOps \& Deployment:}
-        Docker, Singularity/Apptainer, Kubernetes,
-        GitHub Actions, GitLab CI/CD
-\end{itemize}
+\section*{Skills}
+\begin{cvcontent}
+  \begin{itemize}
+    \item \textbf{Machine Learning \& AI:}
+          Machine Learning, Deep Learning, AI surrogate models,
+          Anomaly Detection,
+          scikit-learn, XGBoost, PyTorch, TensorFlow, Keras
+    \item \textbf{Generative AI:}
+          Generative AI, Retrieval-Augmented Generation (RAG),
+          LLM-based assistants, GANs
+    \item \textbf{Programming \& Data Science:}
+          Python, NumPy, pandas, GeoPandas, Matplotlib, seaborn
+    \item \textbf{Simulation \& Optimization:}
+          Data-driven optimization, Surrogate-based optimization,
+          Model calibration, Simulation-based modeling,
+          Optuna, Pyomo, GurobiPy
+    \item \textbf{Cloud / HPC / Accelerated Computing:}
+          AWS, Azure, High-Performance Computing (HPC),
+          SLURM, CUDA, heterogeneous computing
+    \item \textbf{MLOps \& Deployment:}
+          AI integration in web applications (SaaS),
+          Docker, Singularity/Apptainer, Kubernetes,
+          GitHub Actions, GitLab CI/CD
+    \item \textbf{Consulting \& Leadership:}
+          Project offers and proposals (technical and economic), team sizing,
+          client communication and project storytelling for non-technical
+          audiences, project coordination, mentoring
+  \end{itemize}
+\end{cvcontent}
 
 %%%  PROFESSIONAL EXPERIENCE
 %%% =========================
-\section{\faBriefcase\ \ Professional Experience}
-
-\cvinst{Accenture}{Modena, Italy}\\
-\cvrole{\faChartLine}{Data Scientist}{2024 -- Present}
-\begin{itemize}
-  \item Lead the design and industrialization of data-driven optimization
-        solutions for oil and gas applications, using AI surrogate models and
-        field data to calibrate and optimize production systems.
-  \item Lead multidisciplinary teams of Data Scientists and Software Engineers
-        in developing and deploying AI solutions within custom web applications
-        for industrial clients.
-  \item Investigate the scalability of industrial optimization problems on
-        High-Performance Computing (HPC) infrastructures and emerging Quantum
-        Computing paradigms.
-  \item Deliver technical training on Anomaly Detection to client Data Science
-        teams in the materials industry.
-  \item Contribute to AI and Generative AI solution proposals for client
-        tenders.
-\end{itemize}
-
-\vspace{2mm}
-\cvinst{INFN-CNAF}{Bologna, Italy}\\
-\cvrole{\faServer}{Technological Researcher}{2023 -- 2024}
-\begin{itemize}
-  \item Extended the LHCb fast simulation framework to run across federated
-        and heterogeneous computing infrastructures.
-  \item Served as technical contact for LHCb data-center operations,
-        monitoring large-scale storage and computing resources supporting
-        simulation workflows.
-  \item Designed and implemented a Generative AI-powered chatbot to improve
-        data-center user support services.
-\end{itemize}
-
-\vspace{2mm}
-\cvinst{University of Firenze}{Firenze, Italy}\\
-\cvrole{\faAtom}{Doctoral Student / PhD Researcher}{2020 -- 2024}
-\begin{itemize}
-  \item Designed a cloud-based microservice for orchestrating large-scale
-        optimization workflows across on-premise, cloud and HPC resources.
-  \item Developed and optimized GAN-based deep generative models for fast
-        simulation of the LHCb detector response on heterogeneous computing
-        infrastructures.
-  \item Integrated optimized models into a pure-Python simulation framework,
-        achieving \textbf{up to 1000$\times$ speed-up} and accelerating
-        Physics analyses.
-\end{itemize}
-
-\vspace{2mm}
-\cvinst{CERN}{Geneva, Switzerland}\\
-\cvrole{\faFlask}{Research Intern}{2019}
-\begin{itemize}
-  \item Developed and investigated Deep Generative Models, including GANs,
-        for fast detector simulation within the LHCb experiment.
-  \item Applied AI-based approaches to large-scale scientific computing
-        workflows.
-\end{itemize}
+\section*{Professional Experience}
+\begin{cvcontent}
+  %%%
+  %%%  ACCENTURE
+  %%% ===========
+  \institution{Accenture}{Modena, Italy}\\
+  \role{Senior Data Scientist}{2024 -- present}
+  \begin{itemize}
+    \item Lead the design and delivery of cloud-based SaaS applications that
+          expose licensed oil \& gas simulation software to client engineers,
+          across 4 engagements (2 delivered, 2 ongoing).
+    \item Build AI surrogate models of the simulators, together with a
+          simulation orchestrator that generates their training data, enabling
+          up to 50$\times$ faster model calibration.
+    \item Industrialize data-driven optimizers and new fitting algorithms that
+          reduce model calibration error by up to 50\% and yield an estimated
+          production uplift of up to 10\% (simulation-based).
+    \item Coordinate a team of up to 5 Data Scientists and Software Engineers
+          as Accenture project lead and client entry point for requests and
+          delivery; mentor 2 junior colleagues.
+    \item Investigate the scalability of industrial optimization problems on
+          High-Performance Computing (HPC) infrastructures and emerging
+          Quantum Computing paradigms (internal proof of concept).
+    \item Designed a client proof of concept of a Generative AI assistant,
+          based on Retrieval-Augmented Generation (RAG), that retrieves
+          technical documents and links them to GeoPandas objects (real
+          buildings and streets) to assess the risk of urban interventions on
+          water, gas and electricity networks.
+    \item Design project offers for AI and Generative AI initiatives,
+          including client tenders: size the delivery team (Data Scientists,
+          Full-Stack Developers, ML Engineers), safeguard project margin and
+          propose alternative options that match client requirements, then
+          defend the offer in discussions with clients.
+    \item Craft project narratives for technical and non-technical client
+          audiences; deliver technical training on Anomaly Detection to client
+          Data Science teams in the materials industry.
+  \end{itemize}
+  \vspace{2mm}
+  %%%
+  %%%  INFN-CNAF
+  %%% ===========
+  \Needspace*{4\baselineskip}
+  \institution{INFN-CNAF}{Bologna, Italy}\\
+  \role{Technological Researcher}{2023 -- 2024}
+  \begin{itemize}
+    \item Extended the AI-based LHCb fast simulation framework to run across
+          federated and heterogeneous computing infrastructures.
+    \item Served as technical contact for LHCb data-center operations,
+          monitoring large-scale storage and computing resources supporting
+          simulation workflows.
+    \item Designed and implemented a Generative AI-powered chatbot to improve
+          data-center user support services.
+  \end{itemize}
+  \vspace{2mm}
+  %%%
+  %%%  UNIVERSITY OF FIRENZE
+  %%% =======================
+  \Needspace*{4\baselineskip}
+  \institution{University of Firenze}{Firenze, Italy}\\
+  \role{Doctoral Student / PhD Researcher}{2020 -- 2024}
+  \begin{itemize}
+    \item Designed a cloud-based microservice for orchestrating large-scale
+          optimization workflows across on-premise, cloud and HPC resources.
+    \item Developed and optimized GAN-based deep generative models as
+          surrogates of the LHCb detector simulation, running on heterogeneous
+          computing infrastructures.
+    \item Integrated optimized models into a pure-Python simulation framework,
+          achieving \textbf{up to 1000$\times$ speed-up} and accelerating
+          Physics analyses.
+  \end{itemize}
+  \vspace{2mm}
+  %%%
+  %%%  CERN
+  %%% ======
+  \Needspace*{4\baselineskip}
+  \institution{CERN}{Geneva, Switzerland}\\
+  \role{Research Intern}{2019}
+  \begin{itemize}
+    \item Developed and investigated Deep Generative Models, including GANs,
+          for fast detector simulation within the LHCb experiment.
+    \item Applied AI-based approaches to large-scale scientific computing
+          workflows.
+  \end{itemize}
+\end{cvcontent}
 
 %%%  EDUCATION
 %%% ===========
-\section{\faGraduationCap\ \ Education}
-
-\cvinst{University of Firenze}{Firenze, Italy}\\
-\cvrole{\faGraduationCap}{Ph.D.\ in Smart Computing}{2020 -- 2024}\\[0.8mm]
-Awarded \emph{cum laude}. \ul{Thesis:} Development of a scalable fast simulation
-framework for the LHCb experiment at CERN, based on Deep Generative Models and
-large-scale training on HPC and Cloud systems.
-
-\vspace{2mm}
-\cvinst{University of Firenze}{Firenze, Italy}\\
-\cvrole{\faGraduationCap}{M.Sc.\ in Particle Physics}{2017 -- 2020}\\[0.8mm]
-Grade: 110/110 \emph{cum laude}. \ul{Thesis:} Design of a Python-based
-simulation framework using AI surrogate models for fast detector simulation in
-the LHCb experiment at CERN.
-
-\vspace{2mm}
-\cvinst{University of Firenze}{Firenze, Italy}\\
-\cvrole{\faGraduationCap}{B.Sc.\ in Physics and Astrophysics}{2013 -- 2017}\\[0.8mm]
-Grade: 110/110. \ul{Thesis:} Data analysis and validation of simulated Particle
-Physics datasets from the LHCb experiment at CERN.
+\section*{Education}
+\begin{cvcontent}
+  %%%
+  %%%  PHD : SMART COMPUTING
+  %%% =======================
+  \institution{University of Firenze}{Firenze, Italy}\\
+  \degree{Ph.D.\ in Smart Computing}{2020 -- 2024}\\[1mm]
+  \ul{Grade:} \emph{cum laude}. \ul{Thesis:} \emph{Development of a scalable fast simulation framework for
+  the LHCb experiment at CERN, based on Deep Generative Models and large-scale
+  training on HPC and Cloud systems.}
+  \\[2mm]
+  %%%
+  %%%  MSC : PARTICLE PHYSICS
+  %%% ========================
+  \institution{University of Firenze}{Firenze, Italy}\\
+  \degree{M.Sc.\ in Particle Physics}{2017 -- 2020}\\[1mm]
+  \ul{Grade:} 110/110 \emph{cum laude}. \ul{Thesis:} \emph{Design of a Python-based simulation framework using AI
+  surrogate models for fast detector simulation in the LHCb experiment at
+  CERN.}
+  \\[2mm]
+  %%%
+  %%%  BSC : PHYSICS & ASTROPHYSICS
+  %%% ==============================
+  \institution{University of Firenze}{Firenze, Italy}\\
+  \degree{B.Sc.\ in Physics and Astrophysics}{2013 -- 2017}\\[1mm]
+  \ul{Grade:} 110/110. \ul{Thesis:} \emph{Data analysis and validation of simulated Particle Physics
+  datasets from the LHCb experiment at CERN.}
+\end{cvcontent}
 
 %%%  CERTIFICATIONS
 %%% ================
-\section{\faCertificate\ \ Certifications}
-
-\begin{itemize}
-  \item Reinvention with Agentic AI --- Accenture (2026)
-  \item Integrating Quantum and High-Performance Computing --- IBM (2026)
-  \item Quantum Machine Learning --- IBM (2026)
-  \item AWS Knowledge: Amazon Braket -- Training Badge ---
-        Amazon Web Services (2026)
-\end{itemize}
+\section*{Certifications}
+\begin{cvcontent}
+  \begin{itemize}
+    \item Reinvention with Agentic AI --- Accenture (2026)
+    \item Integrating Quantum and High-Performance Computing --- IBM (2026)
+    \item Quantum Machine Learning --- IBM (2026)
+    \item AWS Knowledge: Amazon Braket -- Training Badge ---
+          Amazon Web Services (2026)
+  \end{itemize}
+\end{cvcontent}
 
 %%%  LANGUAGES
 %%% ===========
-\section{\faLanguage\ \ Languages}
-
-\begin{itemize}
-  \item Italian --- Native
-  % English shown as 3/5 in the visual CV; verify and insert CEFR level (e.g. B2 or C1)
-  \item English
-\end{itemize}
+\section*{Languages}
+\begin{cvcontent}
+  \textbf{Italian} --- Native \quad\textbar\quad \textbf{English} --- Fluent (professional)
+\end{cvcontent}
 
 %%%  OUTREACH & DISSEMINATION
 %%% ==========================
-\section{\faBullhorn\ \ Selected Outreach \& Dissemination}
-
-\begin{itemize}
-  \item \textbf{Plenary Speaker}, Fondazione Uniser Pistoia ---
-        Artificial Intelligence applications in Physics, 2024
-  \item \textbf{Plenary Speaker}, Festival della Scienza Alto Vicentino ---
-        Artificial Intelligence, 2023
-  \item \textbf{Book Contributor}, Sassi Junior / INFN ---
-        Artificial Intelligence section, 2021
-\end{itemize}
+\section*{Selected Outreach \& Dissemination}
+\begin{cvcontent}
+  \begin{itemize}
+    \item \textbf{Plenary Speaker}, Fondazione Uniser Pistoia ---
+          Artificial Intelligence applications in Physics, 2024
+    \item \textbf{Plenary Speaker}, Festival della Scienza Alto Vicentino ---
+          Artificial Intelligence, 2023
+    \item \textbf{Book Contributor}, Sassi Junior / INFN ---
+          Artificial Intelligence section, 2021
+  \end{itemize}
+\end{cvcontent}
 
 %%%  RESEARCH MEMBERSHIPS
 %%% ======================
-\section{\faUsers\ \ Selected Research Memberships}
-
-\begin{itemize}
-  \item Italian National Research Center for HPC, Big Data and Quantum
-        Computing (ICSC), 2023--2024
-  \item LHCb Collaboration at CERN, 2017--2024
-  \item Italian National Institute for Nuclear Physics (INFN), 2017--2024
-\end{itemize}
+\section*{Selected Research Memberships}
+\begin{cvcontent}
+  \begin{itemize}
+    \item Italian National Research Center for HPC, Big Data and Quantum
+          Computing (ICSC), 2023--2024
+    \item LHCb Collaboration at CERN and Italian National Institute for
+          Nuclear Physics (INFN), 2017--2024
+  \end{itemize}
+\end{cvcontent}
 
 \end{document}
